@@ -62,6 +62,7 @@ h1{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;margi
 .portada h2{font:italic 400 34px/1.2 var(--display);margin:0 0 8px;overflow-wrap:anywhere;text-wrap:balance}
 .portada p{margin:0 0 24px;color:var(--humo)}
 .portada .btn{min-height:54px;padding:12px 34px;font-size:20px}
+#envioPortada{display:block;margin:14px auto 0}
 
 dialog{width:min(400px,calc(100vw - 28px));border:1px solid var(--linea);border-radius:2px;background:var(--noche);color:var(--marfil);padding:24px}
 dialog::backdrop{background:rgba(3,5,12,.8)}
@@ -97,7 +98,7 @@ dialog .estado{min-height:26px;margin:8px 0 0;font-size:17px;color:var(--champan
     <div class="video"><div id="yt"></div>
       <div class="aviso" id="aviso" hidden><span id="avisoTxt"></span><button class="btn" type="button" id="reintentar">Reintentar</button></div>
     </div>
-    <button class="btn" type="button" id="abrirEnvio">Enviar esta tarjeta</button>
+    <button class="btn" type="button" id="abrirEnvio" hidden>Enviar esta tarjeta</button>
   </section>
 </main>
 
@@ -105,6 +106,7 @@ dialog .estado{min-height:26px;margin:8px 0 0;font-size:17px;color:var(--champan
   <h2 id="saludo">Una tarjeta para ti</h2>
   <p>Sube el volumen antes de abrirla.</p>
   <button class="btn pri" type="button" id="abrir">Abrir</button>
+  <button class="btn" type="button" id="envioPortada" hidden>Enviar a un contacto</button>
 </div></div>
 
 <dialog id="envio" aria-labelledby="tEnvio">
@@ -326,7 +328,9 @@ const enlace = () => {
   if (a) q.set("para", a); if (b && b !== TARJETA.firma) q.set("de", b);
   return location.href.split("#")[0] + (String(q) ? "#" + String(q).replace(/\+/g, "%20") : "");
 };
-$("abrirEnvio").onclick = () => { $("iDe").value = de; if (!$("iMsg").value) $("iMsg").value = TARJETA.whatsapp; $("estado").textContent = ""; $("envio").showModal(); };
+/* Los botones de envío solo aparecen en el enlace de Mariel; quien recibe la tarjeta no los ve */
+if (datos.has("mariel-envia")) { $("abrirEnvio").hidden = false; $("envioPortada").hidden = false; }
+$("abrirEnvio").onclick = $("envioPortada").onclick = () => { $("iDe").value = de; if (!$("iMsg").value) $("iMsg").value = TARJETA.whatsapp; $("estado").textContent = ""; $("envio").showModal(); };
 $("cerrar").onclick = () => $("envio").close();
 const textoWhatsApp = () => {
   const a = $("iPara").value.trim(), b = $("iDe").value.trim() || TARJETA.firma, m = $("iMsg").value.trim();
