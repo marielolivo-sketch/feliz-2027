@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;min-height:100%;background:var(--tinta);color:var(--marfil);font:500 19px/1.45 var(--texto)}
-button,input,textarea{font:inherit;color:inherit}
+button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--marfil);outline-offset:4px}
 main{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:minmax(310px,1fr) auto;overflow:hidden}
 main>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
@@ -40,7 +40,7 @@ h1{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;margi
 .pie>*{pointer-events:auto}
 .carta{max-width:340px;opacity:0;transform:translateY(8px);transition:opacity 1.8s ease,transform 1.8s ease}
 .carta p{margin:0;overflow-wrap:anywhere;text-wrap:balance}
-#para{font:italic 400 21px/1.3 var(--display);color:var(--champana);margin-bottom:4px}
+
 #firma{font:400 50px/1 var(--pluma);color:var(--champana);padding:8px 14px 2px;margin:0;clip-path:inset(-20% 100% -20% 0);transition:clip-path 2.4s cubic-bezier(.5,0,.3,1)}
 .fiesta h1{opacity:1}
 .pie{opacity:0;transition:opacity 1.6s ease}.abierta .pie{opacity:1}
@@ -54,7 +54,7 @@ h1{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;margi
 .btn:hover{border-color:var(--champana)}.btn:active{background:#1a2340}
 .btn.pri{background:var(--champana);border-color:var(--champana);color:#1c1508}
 .btn.pri:hover{background:#d9b977}.btn.pri:active{background:#c9a25a}
-#abrirEnvio{margin-top:14px}
+
 
 .portada{position:fixed;inset:0;z-index:5;display:grid;place-items:end center;padding:24px 24px max(11vh,40px);transition:opacity .9s,visibility .9s;background:linear-gradient(rgba(7,11,22,0) 35%,rgba(7,11,22,.9) 72%)}
 .portada.fuera{opacity:0;visibility:hidden}
@@ -62,22 +62,12 @@ h1{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;margi
 .portada h2{font:italic 400 34px/1.2 var(--display);margin:0 0 8px;overflow-wrap:anywhere;text-wrap:balance}
 .portada p{margin:0 0 24px;color:var(--humo)}
 .portada .btn{min-height:54px;padding:12px 34px;font-size:20px}
-#envioPortada{display:block;margin:14px auto 0}
 
-dialog{width:min(400px,calc(100vw - 28px));border:1px solid var(--linea);border-radius:2px;background:var(--noche);color:var(--marfil);padding:24px}
-dialog::backdrop{background:rgba(3,5,12,.8)}
-dialog h2{font:italic 400 26px/1.2 var(--display);margin:0 0 16px}
-dialog label{display:block;font-weight:600;margin-bottom:14px}
-dialog input,dialog textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border-radius:2px;border:1px solid #8d8064;background:var(--tinta);font-size:18px}
-dialog textarea{resize:vertical;line-height:1.35}
-dialog .ayuda{margin:-8px 0 14px;font-size:17px;color:var(--humo)}
-dialog .fila{display:grid;gap:10px}
-dialog .estado{min-height:26px;margin:8px 0 0;font-size:17px;color:var(--champana);overflow-wrap:anywhere}
 
 @media (min-width:900px){
   main{height:100vh;min-height:640px;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:1fr}
   .pie{justify-content:center;padding:32px 48px 32px 0}
-  .carta{max-width:none;font-size:25px}#para{font-size:28px}#firma{font-size:72px}
+  .carta{max-width:none;font-size:25px}#firma{font-size:72px}
   .video{width:100%;margin-top:20px}
   h1{top:7vh}
   .portada{place-items:center end;padding:0 48px 0 0;background:none}.portada div{width:392px;max-width:none}.portada h2{font-size:44px}.portada p{font-size:22px}
@@ -91,14 +81,12 @@ dialog .estado{min-height:26px;margin:8px 0 0;font-size:17px;color:var(--champan
   <section class="escena" id="escena" aria-label="De un disco de vinilo sube polvo de oro que dibuja 2027 bajo los fuegos artificiales"><h1>Feliz Año Nuevo</h1></section>
   <section class="pie">
     <div class="carta">
-      <p id="para" hidden></p>
       <p id="texto"></p>
       <p id="firma"></p>
     </div>
     <div class="video"><div id="yt"></div>
       <div class="aviso" id="aviso" hidden><span id="avisoTxt"></span><button class="btn" type="button" id="reintentar">Reintentar</button></div>
     </div>
-    <button class="btn" type="button" id="abrirEnvio" hidden>Enviar esta tarjeta</button>
   </section>
 </main>
 
@@ -106,38 +94,20 @@ dialog .estado{min-height:26px;margin:8px 0 0;font-size:17px;color:var(--champan
   <h2 id="saludo">Una tarjeta para ti</h2>
   <p>Sube el volumen antes de abrirla.</p>
   <button class="btn pri" type="button" id="abrir">Abrir</button>
-  <button class="btn" type="button" id="envioPortada" hidden>Enviar a un contacto</button>
 </div></div>
-
-<dialog id="envio" aria-labelledby="tEnvio">
-  <h2 id="tEnvio">Enviar esta tarjeta</h2>
-  <label>Para (opcional)<input id="iPara" maxlength="40" autocomplete="off"></label>
-  <label>Mensaje de WhatsApp<textarea id="iMsg" rows="5" maxlength="500" aria-describedby="ayuda"></textarea></label>
-  <p class="ayuda" id="ayuda">El nombre, el enlace y la firma se agregan solos.</p>
-  <label>Firma<input id="iDe" maxlength="40" autocomplete="off"></label>
-  <div class="fila">
-    <button class="btn pri" type="button" id="wa">Enviar por WhatsApp</button>
-    <button class="btn" type="button" id="copiar">Copiar enlace</button>
-    <button class="btn" type="button" id="cerrar">Cerrar</button>
-  </div>
-  <p class="estado" id="estado" role="status"></p>
-</dialog>
 
 <script>
 /* ===== LO QUE PUEDES CAMBIAR ===== */
 const TARJETA = {
   firma: "M. Olivo",
   mensaje: "Que el 2027 llegue con salud, con calma y con buena música, y nos encuentre brindando por todo lo que está por venir.",
-  whatsapp: "Gracias por ser parte de mi 2026. Preparé esta tarjeta con música y fuegos artificiales para despedir el año contigo. Súbele el volumen y ábrela aquí:",
   videoYouTube: "HgzGwKwLmgM" // Queen – Don't Stop Me Now (video oficial)
 };
 /* ================================= */
 const $ = id => document.getElementById(id);
 const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const datos = new URLSearchParams(location.hash.slice(1));
-const para = (datos.get("para") || "").trim().slice(0, 40), de = (datos.get("de") || TARJETA.firma).trim().slice(0, 40);
-$("texto").textContent = TARJETA.mensaje; $("firma").textContent = de;
-if (para) { $("para").textContent = para + ","; $("para").hidden = false; $("saludo").textContent = para + ", esta tarjeta es para ti"; }
+$("texto").textContent = TARJETA.mensaje; $("firma").textContent = TARJETA.firma;
+
 
 /* ---------- Canción: reproductor oficial dentro de la tarjeta ---------- */
 let yt = null, listo = false, sonando = false, abierta = false;
@@ -316,32 +286,13 @@ if (document.fonts) document.fonts.load('400 60px "Bodoni Moda"', "2027").then(m
 requestAnimationFrame(cuadro);
 cv.addEventListener("pointerdown", e => { if (t0 === null) return; const r = cv.getBoundingClientRect(); lanzar(e.clientX - r.left, Math.min(e.clientY - r.top, SH * .5)); });
 
-/* ---------- Abrir y enviar ---------- */
+/* ---------- Abrir ---------- */
 $("tarjeta").inert = true;
 $("abrir").onclick = () => {
   if (abierta) return; abierta = true;
   $("tarjeta").inert = false; $("tarjeta").classList.add("abierta"); $("portada").classList.add("fuera"); t0 = performance.now() / 1000;
   if (listo === true) yt.playVideo(); else if (listo === "error") falla(); else setTimeout(() => { if (listo !== true) falla(); }, 8000);
 };
-const enlace = () => {
-  const q = new URLSearchParams(), a = $("iPara").value.trim(), b = $("iDe").value.trim();
-  if (a) q.set("para", a); if (b && b !== TARJETA.firma) q.set("de", b);
-  return location.href.split("#")[0] + (String(q) ? "#" + String(q).replace(/\+/g, "%20") : "");
-};
-/* Los botones de envío solo aparecen en el enlace de Mariel; quien recibe la tarjeta no los ve */
-if (datos.has("mariel-envia")) { $("abrirEnvio").hidden = false; $("envioPortada").hidden = false; }
-$("abrirEnvio").onclick = $("envioPortada").onclick = () => { $("iDe").value = de; if (!$("iMsg").value) $("iMsg").value = TARJETA.whatsapp; $("estado").textContent = ""; $("envio").showModal(); };
-$("cerrar").onclick = () => $("envio").close();
-const textoWhatsApp = () => {
-  const a = $("iPara").value.trim(), b = $("iDe").value.trim() || TARJETA.firma, m = $("iMsg").value.trim();
-  return [(a ? a + ":\n" : "") + "✨ *¡Feliz Año Nuevo 2027!* ✨", m, enlace(), "Con cariño,\n*" + b + "*"].filter(Boolean).join("\n\n");
-};
-$("wa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(textoWhatsApp()), "_blank", "noopener");
-$("copiar").onclick = async () => {
-  try { await navigator.clipboard.writeText(enlace()); $("estado").textContent = "Enlace copiado."; }
-  catch { $("estado").textContent = "No se pudo copiar. Mantén presionado este enlace: " + enlace(); }
-};
-addEventListener("hashchange", () => location.reload());
 </script>
 </body>
 </html>
