@@ -148,7 +148,7 @@ $("reintentar").onclick = () => location.reload();
 window.onYouTubeIframeAPIReady = () => {
   yt = new YT.Player("yt", {
     width: "100%", height: "100%", videoId: TARJETA.videoYouTube,
-    playerVars: { playsinline: 1, rel: 0, controls: 0, loop: 1, playlist: TARJETA.videoYouTube },
+    playerVars: { playsinline: 1, rel: 0, controls: 0, hl: "es", cc_load_policy: 1, cc_lang_pref: "es", loop: 1, playlist: TARJETA.videoYouTube },
     events: {
       onReady: () => { listo = true; if (abierta) { $("aviso").hidden = true; yt.playVideo(); } },
       onStateChange: e => { sonando = e.data === 1; if (sonando) $("aviso").hidden = true; },
