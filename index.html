@@ -48,6 +48,9 @@ h1{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;margi
 .firmada #firma{clip-path:inset(-20% -10% -20% 0)}
 .video{position:relative;width:min(356px,100%);height:200px;margin-top:10px;border:1px solid var(--linea);background:#04060d}
 .video iframe,.video>#yt{width:100%;height:100%;border:0;display:block}
+.significado{max-width:356px;padding:22px 0 12px}
+.significado h2{margin:0 0 6px;font:italic 400 25px/1.2 var(--display);color:var(--champana)}
+.significado p{margin:0;text-wrap:pretty}
 .aviso{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:#04060d;color:var(--humo)}
 .aviso span{max-width:260px}
 .btn{min-height:46px;border:1px solid var(--linea);border-radius:2px;background:rgba(7,11,22,.6);padding:8px 24px;cursor:pointer;font-weight:600}
@@ -68,7 +71,8 @@ h1{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;margi
   main{height:100vh;min-height:640px;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:1fr}
   .pie{justify-content:center;padding:32px 48px 32px 0}
   .carta{max-width:none;font-size:25px}#firma{font-size:72px}
-  .video{width:100%;margin-top:20px}
+  .video{width:100%;margin-top:16px}
+  .significado{max-width:none;padding-bottom:0}
   h1{top:7vh}
   .portada{place-items:center end;padding:0 48px 0 0;background:none}.portada div{width:392px;max-width:none}.portada h2{font-size:44px}.portada p{font-size:22px}
 }
@@ -87,6 +91,10 @@ h1{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;margi
     <div class="video"><div id="yt"></div>
       <div class="aviso" id="aviso" hidden><span id="avisoTxt"></span><button class="btn" type="button" id="reintentar">Reintentar</button></div>
     </div>
+    <div class="significado">
+      <h2 id="sigTitulo"></h2>
+      <p id="sigTexto"></p>
+    </div>
   </section>
 </main>
 
@@ -101,12 +109,14 @@ h1{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;margi
 const TARJETA = {
   firma: "M. Olivo",
   mensaje: "Que el 2027 llegue con salud, con calma y con buena música, y nos encuentre brindando por todo lo que está por venir.",
+  significadoTitulo: "Nada nos va a detener",
+  significado: "Elegí esta canción porque celebra la alegría de vivir con energía, sin freno y sin miedo. Eso deseo para este nuevo año: que sigamos adelante con ilusión y que nada nos detenga.",
   videoYouTube: "HgzGwKwLmgM" // Queen – Don't Stop Me Now (video oficial)
 };
 /* ================================= */
 const $ = id => document.getElementById(id);
 const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
-$("texto").textContent = TARJETA.mensaje; $("firma").textContent = TARJETA.firma;
+$("texto").textContent = TARJETA.mensaje; $("firma").textContent = TARJETA.firma; $("sigTitulo").textContent = TARJETA.significadoTitulo; $("sigTexto").textContent = TARJETA.significado;
 
 
 /* ---------- Canción: reproductor oficial dentro de la tarjeta ---------- */
